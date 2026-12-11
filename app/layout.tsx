@@ -26,7 +26,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       </head>
       <body>
         {children}
-        <Script id="li-boot" strategy="afterInteractive">{`(function(){function L(s,n){var e=document.createElement('script');e.src=new URL(s,document.baseURI).href;if(n)e.onload=n;document.body.appendChild(e)}L('blog/md.js',function(){L('assets/site.js')})})();`}</Script>
+        <Script id="li-boot" strategy="afterInteractive">{`(function(){if(location.pathname.indexOf('/dashboard')>-1)return;function L(s,n){var e=document.createElement('script');e.src=new URL(s,document.baseURI).href;if(n)e.onload=n;document.body.appendChild(e)}L('blog/md.js',function(){L('assets/site.js')})})();`}</Script>
       </body>
     </html>
   );

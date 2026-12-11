@@ -53,7 +53,7 @@ document.body.insertAdjacentHTML('afterbegin', `<a class="skip" href="#main" id=
       <details class="fcol" open><summary>Get In Touch</summary><address>LATCH INFINITY PRIVATE LIMITED, Commercial Building, Unit 2, B Block, 4th Floor, Uma Shree Dream World, Hosur Rd, Behind Race Institute, Kudlu Gate, Bengaluru, Karnataka 560068</address><div class="copyline"><code>info@latchinfinity.com</code><button class="chip-btn" type="button" data-copy="info@latchinfinity.com">Copy</button></div></details>
       <details class="fcol" open><summary>Follow</summary><ul><li><a href="https://www.instagram.com/latchinfinity/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.linkedin.com/company/latchinfinity/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://www.behance.net/latchinfinity" target="_blank" rel="noopener">Behance</a></li></ul></details>
     </div>
-    <div class="foot-bottom"><span>©2026. All Rights Reserved by Latch Infinity.</span><nav aria-label="Legal"><a href="#legal">Terms &amp; Conditions</a><a href="#legal">Privacy Policy</a><a href="dashboard.html" rel="nofollow">Dashboard</a></nav></div>
+    <div class="foot-bottom"><span>©2026. All Rights Reserved by Latch Infinity.</span><nav aria-label="Legal"><a href="#legal">Terms &amp; Conditions</a><a href="#legal">Privacy Policy</a><a href="dashboard/" rel="nofollow">Dashboard</a></nav></div>
   </div>
 </footer>`);
 
