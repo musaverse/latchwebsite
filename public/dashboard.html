@@ -4,83 +4,88 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#10130f">
 <title>Dashboard · Latch Infinity</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62.5..125,300..700&display=swap">
 <style>
-:root{--ink:#141813;--ink-2:#4a5149;--ink-3:#868c84;--line:#e6e8e1;--wash:#f6f7f4;--mint:#b1f7bb;--lilac:#d8ccff;--ice:#cfe8ff;--font:'Archivo',system-ui,sans-serif}
-*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:15.5px/1.55 var(--font)}
+:root{--bg:#10130f;--ink:#f3f5ef;--dim:#9aa297;--mint:#b1f7bb;--lilac:#d8ccff;--ice:#bfe0ff;--font:'Archivo',system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
-header{display:flex;align-items:center;justify-content:space-between;padding:18px clamp(16px,4vw,48px);border-bottom:1px solid var(--line)}
-header b{font-weight:400;font-stretch:125%;font-size:17px}
-header a.back{color:var(--ink-3);font-size:14px}
-main{max-width:1100px;margin:0 auto;padding:clamp(24px,5vw,56px) clamp(16px,4vw,48px)}
-h1{font-weight:400;font-stretch:125%;font-size:clamp(28px,4vw,40px);margin:0 0 6px;letter-spacing:-.012em}
-.sub{color:var(--ink-2);margin:0 0 32px}
-.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
-.card{border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:14px;background:#fff}
-.card h2{margin:0;font-weight:400;font-stretch:125%;font-size:21px}
-.card .tag{align-self:flex-start;font-size:12px;padding:3px 10px;border-radius:999px;background:var(--mint)}
-.card .tag.off{background:var(--lilac)}
-.card p{margin:0;color:var(--ink-2)}
-.stat{font-size:34px;font-stretch:125%;line-height:1}
-ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
-li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:14.5px}
-li span{color:var(--ink-3);white-space:nowrap}
-.btn{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 18px;border-radius:999px;background:var(--ink);color:#fff;font-size:14.5px;align-self:flex-start}
-.btn.line{background:none;color:var(--ink);border:1px solid #d6d9d0}
-.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
+/* drifting light behind everything */
+.glow{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.glow i{position:absolute;width:55vmax;height:55vmax;border-radius:50%;filter:blur(90px);opacity:.28;animation:drift 26s ease-in-out infinite alternate}
+.glow i:nth-child(1){background:var(--mint);left:-15vmax;top:-20vmax}
+.glow i:nth-child(2){background:var(--lilac);right:-20vmax;top:10vmax;animation-delay:-9s;opacity:.22}
+.glow i:nth-child(3){background:var(--ice);left:25vmax;bottom:-30vmax;animation-delay:-17s;opacity:.18}
+@keyframes drift{to{transform:translate(8vmax,6vmax) scale(1.15)}}
+.wrap{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;padding:clamp(20px,4vw,48px)}
+header{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--dim)}
+header b{color:var(--ink);font-weight:400;font-stretch:125%;font-size:16px;letter-spacing:.01em}
+header a:hover{color:var(--ink)}
+h1{margin:clamp(40px,9vh,110px) 0 clamp(28px,5vh,56px);font-weight:300;font-stretch:125%;font-size:clamp(38px,7vw,88px);line-height:1.02;letter-spacing:-.025em;max-width:12em}
+h1 span{color:var(--dim)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;flex:1;min-height:340px;margin-bottom:8px}
+.tile{position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(20px,2.4vw,32px);border-radius:28px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);overflow:hidden;transition:transform .5s cubic-bezier(.22,1,.36,1),background .3s,border-color .3s;--c:var(--mint)}
+.tile:nth-child(2){--c:var(--lilac)}.tile:nth-child(3){--c:var(--ice)}
+.tile::before{content:"";position:absolute;inset:auto -30% -60% -30%;height:80%;background:radial-gradient(closest-side,var(--c),transparent);opacity:0;transition:opacity .5s,transform .6s cubic-bezier(.22,1,.36,1);transform:translateY(30%)}
+.tile:hover,.tile:focus-visible{transform:translateY(-6px);background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.22);outline:none}
+.tile:hover::before,.tile:focus-visible::before{opacity:.32;transform:none}
+.tile>*{position:relative}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--dim);letter-spacing:.08em;text-transform:uppercase}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:4px 11px;border-radius:99px;background:rgba(255,255,255,.08);text-transform:none;letter-spacing:0;color:var(--ink)}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c)}
+.pill.off::before{background:#e0a24b}
+.big{font-weight:300;font-stretch:125%;font-size:clamp(64px,9vw,128px);line-height:.9;letter-spacing:-.04em;color:var(--c)}
+.name{font-weight:400;font-stretch:125%;font-size:clamp(22px,2.2vw,30px);margin:10px 0 4px}
+.desc{color:var(--dim);font-size:15px;max-width:26em;margin:0}
+.go{display:flex;align-items:center;gap:10px;font-size:15px;margin-top:20px}
+.go svg{transition:transform .4s cubic-bezier(.22,1,.36,1)}
+.tile:hover .go svg{transform:translateX(6px)}
+.quick{display:flex;gap:22px;flex-wrap:wrap;padding:22px 4px 0;color:var(--dim);font-size:14px}
+.quick a:hover{color:var(--ink)}
+.rise{opacity:0;transform:translateY(24px);animation:rise .9s cubic-bezier(.22,1,.36,1) forwards}
+.rise:nth-child(2){animation-delay:.12s}.rise:nth-child(3){animation-delay:.24s}
+@keyframes rise{to{opacity:1;transform:none}}
+@media(max-width:860px){.tiles{grid-template-columns:1fr}.tile{min-height:230px}}
+@media(prefers-reduced-motion:reduce){.glow i,.rise{animation:none;opacity:1;transform:none}.tile,.tile::before{transition:none}}
 </style>
 </head>
 <body>
-<header><b>Latch Infinity · Dashboard</b><a class="back" href="./">← Back to website</a></header>
-<main>
-  <h1>Manage the website</h1>
-  <p class="sub">Blogs, projects and contact enquiries in one place.</p>
-  <div class="grid">
+<div class="glow" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="wrap">
+  <header><b>Latch Infinity</b><a href="./">← Back to website</a></header>
+  <h1>What would you like <span>to manage?</span></h1>
 
-    <section class="card">
-      <span class="tag">Live</span>
-      <h2>Blogs</h2>
-      <div class="stat" id="b-count">–</div>
-      <p id="b-sub">articles</p>
-      <ul id="b-list"></ul>
-      <div class="row"><a class="btn" href="admin.html">Open Blog Studio</a><a class="btn line" href="blog/">View blog</a></div>
-    </section>
+  <main class="tiles">
+    <a class="tile rise" href="admin.html">
+      <div class="top"><span>Blogs</span><span class="pill">Live</span></div>
+      <div><div class="big" id="b-count">–</div><div class="name">Blog articles</div><p class="desc" id="b-sub">Write, edit and publish articles.</p></div>
+      <div class="go">Open Blog Studio <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+    </a>
 
-    <section class="card">
-      <span class="tag">Live</span>
-      <h2>Projects</h2>
-      <div class="stat">5</div>
-      <p>case studies on the Work page.</p>
-      <ul>
-        <li><a href="work/milntown/">Miln Town</a><span>Photo · Film</span></li>
-        <li><a href="work/dharmaram/">Dharmaram Vidya Kshetram</a><span>Brand</span></li>
-        <li><a href="work/cube/">Cube Audience Manager</a><span>Product</span></li>
-        <li><a href="work/oli/">Oli</a><span>Brand · App</span></li>
-        <li><a href="work/kaynes/">Kaynes Technology</a><span>Brand</span></li>
-      </ul>
-      <p style="font-size:13.5px;color:var(--ink-3)">Edit the <code>WORK</code> list in <code>public/assets/site.js</code> and the pages under <code>app/work/</code>; a project editor is the next step.</p>
-      <div class="row"><a class="btn line" href="work/">View Work page</a></div>
-    </section>
+    <a class="tile rise" href="work/">
+      <div class="top"><span>Projects</span><span class="pill">Live</span></div>
+      <div><div class="big">5</div><div class="name">Case studies</div><p class="desc">Miln Town, Dharmaram, Cube, Oli and Kaynes.</p></div>
+      <div class="go">View all projects <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+    </a>
 
-    <section class="card">
-      <span class="tag off">Not connected</span>
-      <h2>Contact forms</h2>
-      <p>The "Let's Talk" and plan-builder forms don't store or send anything yet, so there is no inbox to show here. Until a form service (or backend) is connected, enquiries reach the team through the email and WhatsApp buttons.</p>
-      <div class="row"><a class="btn" href="mailto:info@latchinfinity.com">Open inbox (email)</a><a class="btn line" href="start/">View form</a></div>
-    </section>
+    <a class="tile rise" href="mailto:info@latchinfinity.com">
+      <div class="top"><span>Contact forms</span><span class="pill off">Not connected</span></div>
+      <div><div class="big">0</div><div class="name">Enquiries</div><p class="desc">Forms don't store messages yet. For now, enquiries arrive by email and WhatsApp.</p></div>
+      <div class="go">Open email inbox <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+    </a>
+  </main>
 
-  </div>
-</main>
+  <nav class="quick" aria-label="Quick links"><a href="blog/">View blog</a><a href="start/">View contact form</a><a href="work/">View work page</a></nav>
+</div>
 <script>
 fetch('blog/posts.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
-  const ps=(d.posts||[]).slice().sort((a,b)=>(b.date||'').localeCompare(a.date||''));
-  const live=ps.filter(p=>!p.draft).length;
+  const ps=d.posts||[],live=ps.filter(p=>!p.draft).length;
   document.getElementById('b-count').textContent=ps.length;
-  document.getElementById('b-sub').textContent=`articles · ${live} published, ${ps.length-live} draft`;
-  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  document.getElementById('b-list').innerHTML=ps.slice(0,5).map(p=>`<li><a href="blog/${encodeURIComponent(p.slug)}/">${esc(p.title)}</a><span>${p.draft?'Draft':esc(p.date||'')}</span></li>`).join('');
-}).catch(()=>{document.getElementById('b-sub').textContent='articles (could not load list)'});
+  document.getElementById('b-sub').textContent=`${live} published, ${ps.length-live} draft. Write, edit and publish.`;
+}).catch(()=>{});
 </script>
 </body>
 </html>
