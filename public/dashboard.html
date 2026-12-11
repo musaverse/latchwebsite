@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Dashboard · Latch Infinity</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62.5..125,300..700&display=swap">
+<style>
+:root{--ink:#141813;--ink-2:#4a5149;--ink-3:#868c84;--line:#e6e8e1;--wash:#f6f7f4;--mint:#b1f7bb;--lilac:#d8ccff;--ice:#cfe8ff;--font:'Archivo',system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:15.5px/1.55 var(--font)}
+a{color:inherit;text-decoration:none}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px clamp(16px,4vw,48px);border-bottom:1px solid var(--line)}
+header b{font-weight:400;font-stretch:125%;font-size:17px}
+header a.back{color:var(--ink-3);font-size:14px}
+main{max-width:1100px;margin:0 auto;padding:clamp(24px,5vw,56px) clamp(16px,4vw,48px)}
+h1{font-weight:400;font-stretch:125%;font-size:clamp(28px,4vw,40px);margin:0 0 6px;letter-spacing:-.012em}
+.sub{color:var(--ink-2);margin:0 0 32px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.card{border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:14px;background:#fff}
+.card h2{margin:0;font-weight:400;font-stretch:125%;font-size:21px}
+.card .tag{align-self:flex-start;font-size:12px;padding:3px 10px;border-radius:999px;background:var(--mint)}
+.card .tag.off{background:var(--lilac)}
+.card p{margin:0;color:var(--ink-2)}
+.stat{font-size:34px;font-stretch:125%;line-height:1}
+ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:14.5px}
+li span{color:var(--ink-3);white-space:nowrap}
+.btn{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 18px;border-radius:999px;background:var(--ink);color:#fff;font-size:14.5px;align-self:flex-start}
+.btn.line{background:none;color:var(--ink);border:1px solid #d6d9d0}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
+</style>
+</head>
+<body>
+<header><b>Latch Infinity · Dashboard</b><a class="back" href="./">← Back to website</a></header>
+<main>
+  <h1>Manage the website</h1>
+  <p class="sub">Blogs, projects and contact enquiries in one place.</p>
+  <div class="grid">
+
+    <section class="card">
+      <span class="tag">Live</span>
+      <h2>Blogs</h2>
+      <div class="stat" id="b-count">–</div>
+      <p id="b-sub">articles</p>
+      <ul id="b-list"></ul>
+      <div class="row"><a class="btn" href="admin.html">Open Blog Studio</a><a class="btn line" href="blog/">View blog</a></div>
+    </section>
+
+    <section class="card">
+      <span class="tag">Live</span>
+      <h2>Projects</h2>
+      <div class="stat">5</div>
+      <p>case studies on the Work page.</p>
+      <ul>
+        <li><a href="work/milntown/">Miln Town</a><span>Photo · Film</span></li>
+        <li><a href="work/dharmaram/">Dharmaram Vidya Kshetram</a><span>Brand</span></li>
+        <li><a href="work/cube/">Cube Audience Manager</a><span>Product</span></li>
+        <li><a href="work/oli/">Oli</a><span>Brand · App</span></li>
+        <li><a href="work/kaynes/">Kaynes Technology</a><span>Brand</span></li>
+      </ul>
+      <p style="font-size:13.5px;color:var(--ink-3)">Edit the <code>WORK</code> list in <code>public/assets/site.js</code> and the pages under <code>app/work/</code>; a project editor is the next step.</p>
+      <div class="row"><a class="btn line" href="work/">View Work page</a></div>
+    </section>
+
+    <section class="card">
+      <span class="tag off">Not connected</span>
+      <h2>Contact forms</h2>
+      <p>The "Let's Talk" and plan-builder forms don't store or send anything yet, so there is no inbox to show here. Until a form service (or backend) is connected, enquiries reach the team through the email and WhatsApp buttons.</p>
+      <div class="row"><a class="btn" href="mailto:info@latchinfinity.com">Open inbox (email)</a><a class="btn line" href="start/">View form</a></div>
+    </section>
+
+  </div>
+</main>
+<script>
+fetch('blog/posts.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
+  const ps=(d.posts||[]).slice().sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  const live=ps.filter(p=>!p.draft).length;
+  document.getElementById('b-count').textContent=ps.length;
+  document.getElementById('b-sub').textContent=`articles · ${live} published, ${ps.length-live} draft`;
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  document.getElementById('b-list').innerHTML=ps.slice(0,5).map(p=>`<li><a href="blog/${encodeURIComponent(p.slug)}/">${esc(p.title)}</a><span>${p.draft?'Draft':esc(p.date||'')}</span></li>`).join('');
+}).catch(()=>{document.getElementById('b-sub').textContent='articles (could not load list)'});
+</script>
+</body>
+</html>
